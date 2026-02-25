@@ -180,10 +180,79 @@ project/
 - [ ] End-to-end demo flow
 
 ### Phase 5: Submission (Days 10-11)
-- [ ] Record demo video (< 5 minutes)
-- [ ] Write README with architecture diagram
-- [ ] Clean up repo
+- [ ] Record demo video (3-5 min, publicly viewable, shows CRE simulation or live deployment)
+- [ ] Update README: architecture diagram + **"Chainlink Usage" section linking to specific CRE files**
+- [ ] Clean up repo, ensure public on GitHub
 - [ ] Submit via Airtable form
+
+---
+
+## Submission Form — Prepared Answers
+
+**Form:** https://airtable.com/appgJctAaKPFkMKrW/pagPPG1kBRC0C54w6/form
+**Full form spec:** docs/submission-form.md
+
+### Hard Requirements (from form header)
+- [x] Project description covering use case + stack/architecture
+- [ ] **3-5 min publicly viewable video** showing CRE workflow simulation (via CLI) or live deployment
+- [x] Publicly accessible source code: https://github.com/papa-raw/chainlink-convergence
+- [ ] README with links to all files that use Chainlink
+- [ ] CRE Workflow built, simulated, or deployed
+- [ ] Workflow integrates blockchain + external API/data source/LLM/AI agent
+- [ ] Successful CRE CLI simulation or live CRE deployment
+
+### 1. Project name
+> GreenRoute
+
+### 2. 1 line description (~80-100 chars)
+> CRE workflow that routes AI inference to verified green compute with DON consensus
+
+### 3. Full project description
+> (Draft — refine after build)
+>
+> GreenRoute is a CRE-powered workflow that solves the verifiability problem in sustainable AI compute. AI inference is energy-intensive, but claims of "green compute" are unverifiable — users trust providers' self-reported carbon data with no proof.
+>
+> GreenRoute uses Chainlink's Decentralized Oracle Network to make every routing decision verifiable. When an inference request comes in via HTTP trigger, the CRE workflow: (1) fetches real-time carbon intensity data from ElectricityMaps API, (2) reads an onchain provider registry for availability, pricing, and geographic carbon scores, (3) computes the optimal route balancing cost, carbon impact, and latency, and (4) writes the routing attestation onchain with DON consensus — multiple Chainlink nodes independently verify the carbon data and routing logic before the result is committed.
+>
+> The result: every AI inference call gets a verifiable onchain proof that it was routed to the greenest available provider, backed by Chainlink DON consensus rather than provider self-reporting.
+
+### 4. How is it built?
+> (Draft — refine after build)
+>
+> Stack: CRE TypeScript SDK + Solidity (Foundry) + ElectricityMaps API
+>
+> - **CRE Workflow (TypeScript):** HTTP trigger receives inference requests. HTTPClient fetches real-time carbon intensity from ElectricityMaps. EVMClient reads the onchain ProviderRegistry for available providers. Handler computes optimal route. EVMClient writes DON-verified routing attestation to RoutingResult contract.
+> - **Smart Contracts (Solidity):** ProviderRegistry.sol stores AI inference providers with geographic location, pricing, and capacity. RoutingResult.sol stores DON-verified routing decisions with carbon data, selected provider, and timestamp.
+> - **External integration:** ElectricityMaps API provides real-time carbon intensity by geographic zone — the CRE workflow maps provider locations to carbon zones and routes accordingly.
+> - **Architecture follows the custom-data-feed template pattern:** fetch external data via HTTP → compute result → write onchain with DON consensus.
+
+### 5. What challenges did you run into?
+> (Fill in during/after build)
+
+### 6. Link to project repo
+> https://github.com/papa-raw/chainlink-convergence
+
+### 7. Chainlink Usage (specific code link)
+> https://github.com/papa-raw/chainlink-convergence/tree/main/workflows/src
+> (Update to point to exact handler file after build)
+
+### 8. Project Demo
+> (Video URL — record after build, upload to YouTube/Loom)
+
+### 9. Chainlink prize track(s)
+> AI Agents
+
+### 10. Sponsor track(s)
+> (Check available sponsor tracks — optional)
+
+### 11. Submitter name
+> (Pat)
+
+### 12. Submitter email
+> (your email)
+
+### 13. Team or individual?
+> Individual
 
 ---
 
