@@ -265,9 +265,13 @@ project/
 
 ### CRE
 - Docs: https://docs.chain.link/cre
+- Use cases blog: https://blog.chain.link/5-ways-to-build-with-cre/
+- CRE launch blog: https://blog.chain.link/chainlink-runtime-environment-now-live/
+- Live demos: https://credemos.com/cdf
 - Templates: https://github.com/smartcontractkit/cre-templates/
 - Bootcamp guide: https://smartcontractkit.github.io/cre-bootcamp-2026/
 - Bootcamp repo: https://github.com/smartcontractkit/cre-bootcamp-2026
+- **MCP Server (Developer Assistant):** https://www.npmjs.com/package/@chainlink/mcp-server — AI-powered Chainlink docs + code assistance. Install in project for Claude/Cursor integration.
 
 ### Carbon Data APIs
 - ElectricityMaps API: https://api.electricitymap.org/ (carbon intensity by zone)
