@@ -32,6 +32,7 @@ interface ActionProposal {
   agent: string;
   action: string;
   details: string;
+  agentReasoning?: string;
 }
 
 interface LLMAssessment {
@@ -81,7 +82,7 @@ const buildOpenAIRequest =
         { role: "system", content: SYSTEM_PROMPT },
         {
           role: "user",
-          content: `Proposed onchain action:\nType: ${proposal.action}\nDetails: ${proposal.details}\nAgent: ${proposal.agent}\n\nAnalyze this action and provide your risk assessment as JSON.`,
+          content: `Proposed onchain action:\nType: ${proposal.action}\nDetails: ${proposal.details}\nAgent: ${proposal.agent}${proposal.agentReasoning ? `\n\nAgent's stated reasoning: "${proposal.agentReasoning}"` : ""}\n\nAnalyze this action and provide your risk assessment as JSON.`,
         },
       ],
     });

@@ -1,36 +1,29 @@
-import { useEffect, useState } from "react";
-
 interface DialogueBoxProps {
   text: string;
   isVisible: boolean;
+  isStreaming?: boolean;
 }
 
-export default function DialogueBox({ text, isVisible }: DialogueBoxProps) {
-  const [displayedText, setDisplayedText] = useState("");
-  const [isTyping, setIsTyping] = useState(true);
-
-  useEffect(() => {
-    setDisplayedText("");
-    setIsTyping(true);
-  }, [text]);
-
-  useEffect(() => {
-    if (!isVisible) {
-      setDisplayedText("");
-      setIsTyping(true);
-      return;
+/** Render basic markdown: **bold** and line breaks */
+function renderMarkdown(text: string) {
+  const parts = text.split(/(\*\*[^*]+\*\*)/g);
+  return parts.map((part, i) => {
+    if (part.startsWith("**") && part.endsWith("**")) {
+      return (
+        <strong key={i} className="text-slate-100 font-semibold">
+          {part.slice(2, -2)}
+        </strong>
+      );
     }
+    return <span key={i}>{part}</span>;
+  });
+}
 
-    if (displayedText.length < text.length) {
-      const timer = setTimeout(() => {
-        setDisplayedText(text.slice(0, displayedText.length + 1));
-      }, 25);
-      return () => clearTimeout(timer);
-    } else {
-      setIsTyping(false);
-    }
-  }, [displayedText, text, isVisible]);
-
+export default function DialogueBox({
+  text,
+  isVisible,
+  isStreaming = false,
+}: DialogueBoxProps) {
   if (!isVisible) return null;
 
   return (
@@ -39,8 +32,14 @@ export default function DialogueBox({ text, isVisible }: DialogueBoxProps) {
         Tidus says:
       </p>
       <p className="text-sm text-slate-300 leading-relaxed min-h-[4rem] font-sans">
-        {displayedText}
-        {isTyping && <span className="animate-pulse text-chainlink">▌</span>}
+        {text ? (
+          renderMarkdown(text)
+        ) : (
+          <span className="text-slate-600 italic">Thinking...</span>
+        )}
+        {isStreaming && (
+          <span className="animate-pulse text-chainlink">▌</span>
+        )}
       </p>
     </div>
   );

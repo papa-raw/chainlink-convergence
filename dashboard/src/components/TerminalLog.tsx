@@ -4,6 +4,51 @@ interface TerminalLogProps {
   lines: string[];
 }
 
+const ETHERSCAN_BASE = "https://sepolia.etherscan.io/tx/";
+const TX_REGEX = /(0x[a-fA-F0-9]{40,66})/g;
+
+function renderLine(line: string) {
+  // Split on tx hashes, render them as clickable Etherscan links
+  const parts = line.split(TX_REGEX);
+  if (parts.length === 1) return line;
+
+  return parts.map((part, i) => {
+    if (TX_REGEX.test(part) && part.length >= 42) {
+      TX_REGEX.lastIndex = 0; // reset regex state
+      return (
+        <a
+          key={i}
+          href={`${ETHERSCAN_BASE}${part}`}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="underline decoration-dotted underline-offset-2 hover:text-white transition-colors"
+        >
+          {part.slice(0, 10)}...{part.slice(-6)}
+          <span className="text-[8px] ml-0.5 no-underline">↗</span>
+        </a>
+      );
+    }
+    return part;
+  });
+}
+
+function lineColor(line: string): string {
+  if (line.includes("ERROR") || line.includes("failed"))
+    return "text-verdict-blocked";
+  if (line.includes("[Onchain]")) return "text-cyan-400";
+  if (line.includes("Score:")) return "text-verdict-evaluating";
+  if (
+    line.includes("APPROVED") ||
+    line.includes("succeeded") ||
+    line.includes("confirmed") ||
+    line.includes("atomic swap")
+  )
+    return "text-verdict-approved";
+  if (line.includes("BLOCKED")) return "text-verdict-blocked";
+  if (line.includes("━")) return "text-chainlink";
+  return "text-slate-400";
+}
+
 export default function TerminalLog({ lines }: TerminalLogProps) {
   const bottomRef = useRef<HTMLDivElement>(null);
 
@@ -32,23 +77,9 @@ export default function TerminalLog({ lines }: TerminalLogProps) {
           lines.map((line, i) => (
             <p
               key={i}
-              className={`text-[10px] font-mono leading-snug ${
-                line.includes("ERROR")
-                  ? "text-verdict-blocked"
-                  : line.includes("[Onchain]")
-                    ? "text-cyan-400"
-                    : line.includes("Score:")
-                      ? "text-verdict-evaluating"
-                      : line.includes("APPROVED") || line.includes("succeeded") || line.includes("confirmed")
-                        ? "text-verdict-approved"
-                        : line.includes("BLOCKED")
-                          ? "text-verdict-blocked"
-                          : line.includes("━")
-                            ? "text-chainlink"
-                            : "text-slate-400"
-              }`}
+              className={`text-[10px] font-mono leading-snug ${lineColor(line)}`}
             >
-              {line}
+              {renderLine(line)}
             </p>
           ))
         )}

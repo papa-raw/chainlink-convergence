@@ -15918,7 +15918,9 @@ var buildOpenAIRequest = (proposal, apiKey) => (sendRequester, config) => {
         content: `Proposed onchain action:
 Type: ${proposal.action}
 Details: ${proposal.details}
-Agent: ${proposal.agent}
+Agent: ${proposal.agent}${proposal.agentReasoning ? `
+
+Agent's stated reasoning: "${proposal.agentReasoning}"` : ""}
 
 Analyze this action and provide your risk assessment as JSON.`
       }

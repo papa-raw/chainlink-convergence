@@ -1,8 +1,8 @@
-import type { ScenarioInput, PipelineStep, Verdict } from "../types";
+import type { TradeProposal, PipelineStep, Verdict } from "../types";
 import ScoreGauge from "./ScoreGauge";
 
 interface SentinelPanelProps {
-  scenario: ScenarioInput;
+  proposal: TradeProposal | null;
   step: PipelineStep;
   verdict: Verdict | null;
 }

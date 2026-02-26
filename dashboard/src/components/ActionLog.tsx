@@ -1,17 +1,17 @@
 import type { Verdict } from "../types";
 
-interface CompletedScenario {
-  id: number;
+interface CompletedTrade {
+  tradeNumber: number;
   action: string;
   verdict: Verdict;
 }
 
 interface ActionLogProps {
-  completedScenarios: CompletedScenario[];
+  completedTrades: CompletedTrade[];
 }
 
-export default function ActionLog({ completedScenarios }: ActionLogProps) {
-  if (completedScenarios.length === 0) return null;
+export default function ActionLog({ completedTrades }: ActionLogProps) {
+  if (completedTrades.length === 0) return null;
 
   return (
     <div className="card shrink-0">
@@ -19,27 +19,26 @@ export default function ActionLog({ completedScenarios }: ActionLogProps) {
         Action Log
       </p>
       <div className="space-y-1">
-        {completedScenarios.map((s) => (
+        {completedTrades.map((t) => (
           <div
-            key={s.id}
+            key={t.tradeNumber}
             className="flex items-center gap-3 py-1 px-2 rounded-lg bg-surface/50 border border-surface-border/50"
           >
             <span className="text-[9px] text-slate-600 font-mono w-14 shrink-0">
-              {String(s.id).padStart(2, "0")}:{String(s.verdict.score).padStart(2, "0")}:
-              {s.verdict.approved ? "01" : "00"}
+              Trade #{t.tradeNumber}
             </span>
             <span className="text-[11px] text-slate-300 font-mono flex-1 truncate">
-              {s.action}
+              {t.action}
             </span>
             <span className="text-[11px] text-slate-400 font-mono w-14 text-right">
-              Score {s.verdict.score}
+              Score {t.verdict.score}
             </span>
             <span
               className={
-                s.verdict.approved ? "pill-approved" : "pill-blocked"
+                t.verdict.approved ? "pill-approved" : "pill-blocked"
               }
             >
-              {s.verdict.approved ? "APPROVED" : "BLOCKED"}
+              {t.verdict.approved ? "APPROVED" : "BLOCKED"}
             </span>
           </div>
         ))}

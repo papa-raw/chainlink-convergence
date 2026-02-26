@@ -49,6 +49,7 @@ const coralWallet = createWalletClient({
 
 const vaultAbi = parseAbi([
   "function proposeTrade(address tokenA, uint256 amountA, address tokenB, uint256 amountB, address counterparty) external returns (uint256 tradeId)",
+  "function reportVerdict(uint256 tradeId, uint8 score, string riskLevel, bytes32 reasoningHash) external",
   "function executeTrade(uint256 tradeId) external",
   "function getTrade(uint256 tradeId) external view returns ((address proposer, address counterparty, address tokenA, address tokenB, uint256 amountA, uint256 amountB, uint8 score, string riskLevel, bytes32 reasoningHash, uint256 timestamp, bool approved, bool executed, bool evaluated))",
   "event TradeProposed(uint256 indexed tradeId, address indexed proposer, address indexed counterparty, address tokenA, address tokenB, uint256 amountA, uint256 amountB)",
@@ -110,6 +111,39 @@ export async function proposeTrade(
   }
 
   return { txHash: hash, tradeId };
+}
+
+/**
+ * DON writes the verdict onchain.
+ * CRE simulate doesn't broadcast real txs, so the server calls this directly.
+ */
+export async function reportVerdict(
+  tradeId: bigint,
+  score: number,
+  riskLevel: string,
+  factors: string[]
+): Promise<{ txHash: Hash }> {
+  // Deterministic hash of sorted factors (matches CRE's hashFactors)
+  const encoded = new TextEncoder().encode(JSON.stringify(factors.sort()));
+  let hash = 0n;
+  for (const byte of encoded) {
+    hash = (hash * 31n + BigInt(byte)) & ((1n << 256n) - 1n);
+  }
+  const reasoningHash = `0x${hash.toString(16).padStart(64, "0")}` as `0x${string}`;
+
+  const txHash = await tidusWallet.writeContract({
+    address: VAULT_ADDRESS,
+    abi: vaultAbi,
+    functionName: "reportVerdict",
+    args: [tradeId, score, riskLevel, reasoningHash],
+  });
+
+  await publicClient.waitForTransactionReceipt({
+    hash: txHash,
+    confirmations: 1,
+  });
+
+  return { txHash };
 }
 
 /**
