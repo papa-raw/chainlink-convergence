@@ -7,8 +7,8 @@ interface AgentPanelProps {
   verdict: Verdict | null;
 }
 
-const TIDUS_ART_URL =
-  "https://static.courtyard.io/graded-cards-scans/PSA%2054253980/slab_front.jpg";
+const TIDUS_ART_URL = "/agents/tidus.png";
+const CORAL_ART_URL = "/agents/coral.png";
 
 export default function AgentPanel({ scenario, evalState, verdict }: AgentPanelProps) {
   const statusLabel =
@@ -74,17 +74,17 @@ export default function AgentPanel({ scenario, evalState, verdict }: AgentPanelP
 
           {/* Coral (counterparty) */}
           <div className="flex items-center gap-2 flex-1 min-w-0">
-            <div className={`w-14 h-14 rounded-lg border flex items-center justify-center shrink-0 ${
-              isVerifiedCounterparty
-                ? "border-cyan-500/30 bg-cyan-950/40"
-                : "border-red-500/30 bg-red-950/30"
-            }`}>
-              <span className={`text-lg font-bold font-mono ${
-                isVerifiedCounterparty ? "text-cyan-400" : "text-red-400"
-              }`}>
-                {isVerifiedCounterparty ? "C" : "?"}
-              </span>
-            </div>
+            {isVerifiedCounterparty ? (
+              <img
+                src={CORAL_ART_URL}
+                alt="Coral — Reef Monitor"
+                className="w-14 h-14 rounded-lg border border-cyan-500/30 object-cover shrink-0"
+              />
+            ) : (
+              <div className="w-14 h-14 rounded-lg border border-red-500/30 bg-red-950/30 flex items-center justify-center shrink-0">
+                <span className="text-lg font-bold font-mono text-red-400">?</span>
+              </div>
+            )}
             <div className="min-w-0">
               <p className="text-xs font-semibold text-slate-100 leading-tight">
                 {isVerifiedCounterparty ? "Coral" : "Unknown"}
