@@ -1,0 +1,11 @@
+{
+  "openaiModel": "gpt-4o-mini",
+  "threshold": 50,
+  "evms": [
+    {
+      "vaultAddress": "0x12979AC6AA8D3c2eb35FCA51EF783956e92663C2",
+      "chainSelectorName": "ethereum-testnet-sepolia",
+      "gasLimit": "500000"
+    }
+  ]
+}

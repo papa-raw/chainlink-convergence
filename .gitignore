@@ -5,3 +5,8 @@ out/
 cache/
 broadcast/
 .DS_Store
+dist/
+*.log
+contracts/out/
+contracts/cache/
+dashboard/dist/

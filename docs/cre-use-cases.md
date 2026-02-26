@@ -87,12 +87,12 @@ Cron trigger → HTTPClient (parallel custodian requests) → BFT consensus (med
 
 ---
 
-## How Our Project Maps
+## How Sentinel Maps
 
-**GreenRoute = Use Case #4 (AI Agents + x402) + Use Case #5 (Custom Data Feed) hybrid:**
+**Sentinel = Use Case #3 (AI-Powered Settlement) + Use Case #5 (Custom Data Feed) hybrid:**
 
-1. **Like Use Case #4:** AI inference request arrives via HTTP trigger (could use x402 payment)
-2. **Like Use Case #5:** Fetch external carbon data (ElectricityMaps API) → aggregate → write onchain
-3. **New angle:** The "data feed" is carbon intensity per provider region, and the "settlement" is a routing decision verified by DON consensus
+1. **Like Use Case #3:** AI model evaluates a proposal → DON consensus → onchain settlement (approve/block)
+2. **Like Use Case #5:** Fetch external data (LLM risk assessment) → aggregate via median consensus → write onchain as verified score
+3. **New angle:** The "data feed" is an AI safety assessment, and the "settlement" is an approval/rejection of an AI agent's proposed onchain action
 
-This positions us uniquely at the intersection of two official CRE use cases.
+The key innovation: CRE consensus transforms a probabilistic LLM response into a deterministic, DON-attested onchain fact. Same pattern as Data Feeds — just applied to AI reasoning instead of price data.

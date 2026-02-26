@@ -1,0 +1,19 @@
+{
+  "name": "sentinel",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "cd dashboard && bun run dev",
+    "server": "bun run server.ts",
+    "build": "cd dashboard && bun run build",
+    "test": "cd contracts && forge test -vv"
+  },
+  "dependencies": {
+    "express": "^4.21.0",
+    "viem": "^2.21.0"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.0"
+  }
+}
