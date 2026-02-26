@@ -10,3 +10,16 @@ dist/
 contracts/out/
 contracts/cache/
 dashboard/dist/
+
+# Internal build notes
+CLAUDE.md
+docs/
+
+# CRE build artifacts
+workflow/.cre_build_tmp.js
+
+# Asset generation scripts
+generate-agents*.ts
+
+# Internal reference material
+ref/

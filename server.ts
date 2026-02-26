@@ -16,7 +16,7 @@ import { generateOpportunities, type MarketOpportunity } from "./market-feed";
 
 const app = express();
 const PORT = 3001;
-const CRE_CWD = "/Users/pat/Desktop/1_projects/chainlink-convergence";
+const CRE_CWD = process.cwd();
 const TIMEOUT_MS = 120_000; // 2 min for CRE + onchain
 
 const OPENAI_API_KEY = process.env.OPENAI_API_KEY_VAR;
@@ -318,7 +318,7 @@ app.post("/api/evaluate", async (req, res) => {
   });
 
   const child = spawn(
-    "/Users/pat/.local/bin/cre",
+    "cre",
     [
       "workflow",
       "simulate",
